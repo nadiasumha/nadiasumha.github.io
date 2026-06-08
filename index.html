@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadia Shamim Sumha — Digital Marketing Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-darker: #085041;
+    --green-light: #E1F5EE;
+    --green-mid: #9FE1CB;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-hint: #9e9e9e;
+    --border: rgba(0,0,0,0.1);
+    --bg: #fff;
+    --bg2: #f8f8f6;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--bg2);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--text); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    background: var(--green);
+    padding: 4rem 2rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    right: -80px; top: -80px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: var(--green-dark); opacity: 0.6;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    right: 80px; bottom: -100px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--green-darker); opacity: 0.5;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: #fff; margin-bottom: 1.25rem;
+  }
+  .hero-eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+    background: rgba(255,255,255,0.15); color: var(--green-light); margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px; color: #fff; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .hero .tagline { font-size: 16px; color: var(--green-mid); max-width: 520px; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-contacts a, .hero-contacts span {
+    font-size: 13px; color: var(--green-light);
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12);
+    padding: 6px 14px; border-radius: 20px;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .hero-contacts a:hover { background: rgba(255,255,255,0.22); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem; }
+  .main-col { display: flex; flex-direction: column; gap: 1.5rem; }
+  .side-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  /* CARD */
+  .card {
+    background: var(--bg); border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .card-header {
+    padding: 1rem 1.5rem 0;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem;
+  }
+  .card-header h2 {
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--green);
+  }
+  .card-header::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .card-body { padding: 0 1.5rem 1.5rem; }
+
+  /* EXPERIENCE */
+  .job { margin-bottom: 1.5rem; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 6px; }
+  .job-head h3 { font-size: 16px; font-weight: 500; }
+  .job-co { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .badge {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    background: var(--green-light); color: var(--green-dark); font-weight: 500; white-space: nowrap;
+  }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .bullets li {
+    font-size: 14px; color: var(--text-muted); line-height: 1.55;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .bullets li::before { content: "→"; color: var(--green); flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+
+  /* PROJECTS */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .proj {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem; display: flex; flex-direction: column; gap: 6px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .proj:hover { border-color: var(--green); transform: translateY(-2px); }
+  .proj .picon { font-size: 20px; color: var(--green); }
+  .proj h3 { font-size: 14px; font-weight: 500; }
+  .proj p { font-size: 12px; color: var(--text-muted); line-height: 1.5; flex: 1; }
+  .proj .tech {
+    font-size: 11px; color: var(--text-hint); margin-top: 6px;
+    padding-top: 6px; border-top: 1px solid var(--border);
+  }
+
+  /* SKILLS */
+  .skill-list { display: flex; flex-direction: column; gap: 12px; }
+  .skill-name { font-size: 13px; color: var(--text-muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .skill-name span { font-size: 11px; color: var(--text-hint); }
+  .skill-bar { height: 4px; background: var(--green-light); border-radius: 2px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; background: var(--green); border-radius: 2px;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .skill-fill.animate { transform: scaleX(1); }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; }
+  .edu-item { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .edu-item:first-child { padding-top: 0; }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-item h3 { font-size: 13px; font-weight: 500; line-height: 1.3; margin-bottom: 3px; }
+  .edu-sub { font-size: 11px; color: var(--text-muted); }
+  .edu-grade {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    margin-top: 5px; padding: 2px 8px; border-radius: 20px;
+    background: var(--green-light); color: var(--green-darker);
+  }
+
+  /* ACTIVITIES */
+  .act-list { display: flex; flex-direction: column; gap: 10px; }
+  .act-item { font-size: 13px; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .act-item i { color: var(--green); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* CONTACT */
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-list a {
+    font-size: 13px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .contact-list a:hover { color: var(--green); }
+  .contact-list i { color: var(--green); font-size: 16px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--text-hint);
+    border-top: 1px solid var(--border); background: var(--bg); margin-top: 1rem;
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 680px) {
+    .container { grid-template-columns: 1fr; padding: 1rem; }
+    .hero h1 { font-size: 32px; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Nadia Shamim Sumha</span>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="avatar">NS</div>
+    <span class="hero-eyebrow">Digital Marketing · CSE Graduate</span>
+    <h1>Nadia Shamim Sumha</h1>
+    <p class="tagline">Meta ads specialist and CSE graduate bridging analytical thinking with creative marketing — driving real leads and measurable ROI.</p>
+    <div class="hero-contacts">
+      <a href="mailto:nadiasumha@gmail.com"><i class="ti ti-mail"></i> nadiasumha@gmail.com</a>
+      <a href="tel:+8801638051465"><i class="ti ti-phone"></i> +880 1638 051465</a>
+      <span><i class="ti ti-map-pin"></i> Narayangonj, Bangladesh</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="main-col">
+
+    <div class="card fade-in" id="experience">
+      <div class="card-header"><h2>Experience</h2></div>
+      <div class="card-body">
+        <div class="job">
+          <div class="job-head">
+            <div>
+              <h3>Digital Marketing Executive</h3>
+              <div class="job-co">CholoJai Tours LTD</div>
+            </div>
+            <span class="badge">Apr 2025 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Managed Meta (Facebook & Instagram) ad campaigns for tour packages and visa-related services</li>
+            <li>Generated and tracked leads; monitored campaign ROI using sales & marketing data</li>
+            <li>Produced ad creatives, promotional reels and content using Canva and CapCut</li>
+            <li>Conducted competitor analysis and audience research for campaign optimization</li>
+            <li>Managed social media pages, audience engagement, and campaign performance reports</li>
+            <li>Coordinated with sales and design teams to support marketing activities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in" id="projects">
+      <div class="card-header"><h2>Projects</h2></div>
+      <div class="card-body">
+        <div class="proj-grid">
+          <div class="proj">
+            <i class="ti ti-leaf picon"></i>
+            <h3>Harvest Guard</h3>
+            <p>CNN-based crop disease detection from leaf images — final year thesis project.</p>
+            <div class="tech">Python · CNN · Deep Learning</div>
+          </div>
+          <div class="proj">
+            <i class="ti ti-heartbeat picon"></i>
+            <h3>IoT Health Monitor</h3>
+            <p>Real-time patient health monitoring using IoT sensor integration.</p>
+            <div class="tech">IoT · Embedded Systems</div>
+          </div>
+          <div class="proj">
+            <i class="ti ti-books picon"></i>
+            <h3>Library Management</h3>
+            <p>Full-featured library system with book and member record management.</p>
+            <div class="tech">Java · MySQL</div>
+          </div>
+          <div class="proj">
+            <i class="ti ti-users picon"></i>
+            <h3>Staff Management</h3>
+            <p>Web-based admin system for managing staff records and roles.</p>
+            <div class="tech">HTML · CSS · MySQL</div>
+          </div>
+          <div class="proj">
+            <i class="ti ti-puzzle picon"></i>
+            <h3>Hangman Game</h3>
+            <p>Classic word-guessing game built in Python with terminal UI.</p>
+            <div class="tech">Python</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-header"><h2>Activities & achievements</h2></div>
+      <div class="card-body">
+        <div class="act-list">
+          <div class="act-item"><i class="ti ti-trophy"></i> Won Intra College Debate Competition; 2nd runner-up in Speech Competition; runner-up in Essay Competition</div>
+          <div class="act-item"><i class="ti ti-building-community"></i> Ex-Director of Corporate — Sonargaon University Programming Club (SUPC)</div>
+          <div class="act-item"><i class="ti ti-speakerphone"></i> Ex-Director of Media & External Affairs — SUPC</div>
+          <div class="act-item"><i class="ti ti-star"></i> Member of Rover Scouts; hosted CSE Day university event</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="side-col">
+
+    <div class="card fade-in">
+      <div class="card-header"><h2>Marketing skills</h2></div>
+      <div class="card-body">
+        <div class="skill-list">
+          <div><div class="skill-name">Meta Ads Manager <span>Expert</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+          <div><div class="skill-name">Canva & CapCut <span>Expert</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+          <div><div class="skill-name">Social media marketing <span>Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+          <div><div class="skill-name">Lead generation <span>Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+          <div><div class="skill-name">Campaign optimization <span>Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+          <div><div class="skill-name">ROI tracking & analysis <span>Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+          <div><div class="skill-name">Google Ads <span>Basic</span></div><div class="skill-bar"><div class="skill-fill" data-width="50"></div></div></div>
+          <div><div class="skill-name">Google Analytics <span>Basic</span></div><div class="skill-bar"><div class="skill-fill" data-width="48"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-header"><h2>Tech skills</h2></div>
+      <div class="card-body">
+        <div class="skill-list">
+          <div><div class="skill-name">HTML & CSS</div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+          <div><div class="skill-name">Python</div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
+          <div><div class="skill-name">MySQL</div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
+          <div><div class="skill-name">C / C++</div><div class="skill-bar"><div class="skill-fill" data-width="60"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in" id="education">
+      <div class="card-header"><h2>Education</h2></div>
+      <div class="card-body">
+        <div class="edu-list">
+          <div class="edu-item">
+            <h3>BSc Computer Science & Engineering</h3>
+            <div class="edu-sub">Sonargaon University · 2024</div>
+            <span class="edu-grade">CGPA 3.67 / 4.0</span>
+          </div>
+          <div class="edu-item">
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <div class="edu-sub">Siddeswari Girls College · 2018</div>
+            <span class="edu-grade">GPA 3.42 / 5.0</span>
+          </div>
+          <div class="edu-item">
+            <h3>Secondary School Certificate (SSC)</h3>
+            <div class="edu-sub">Mizmizi Poschim Para High School · 2016</div>
+            <span class="edu-grade">GPA 5.00 / 5.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in" id="contact">
+      <div class="card-header"><h2>Contact</h2></div>
+      <div class="card-body">
+        <div class="contact-list">
+          <a href="mailto:nadiasumha@gmail.com"><i class="ti ti-mail"></i> nadiasumha@gmail.com</a>
+          <a href="tel:+8801638051465"><i class="ti ti-phone"></i> +880 1638 051465</a>
+          <span style="font-size:13px;color:#6b6b6b;display:flex;align-items:center;gap:8px;"><i class="ti ti-map-pin" style="color:#1D9E75;font-size:16px;"></i> Narayangonj, Bangladesh</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Nadia Shamim Sumha · Built with care
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          const w = bar.dataset.width;
+          bar.style.width = w + '%';
+          bar.classList.add('animate');
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.card').forEach(el => skillObserver.observe(el));
+</script>
+</body>
+</html>
